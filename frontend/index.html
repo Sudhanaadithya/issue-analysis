@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoIntel | Gemini Aurora</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="aurora-bg"></div>
+
+    <!-- ===== Sidebar ===== -->
+    <nav class="sidebar">
+        <div class="brand">
+            <i data-lucide="sparkles"></i>
+            <span>RepoIntel Pro</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><button class="nav-link active" data-tab="overview"><i data-lucide="layout-dashboard"></i>
+                    Overview</button></li>
+            <li><button class="nav-link" data-tab="issues"><i data-lucide="bug"></i> Issue Analysis</button></li>
+            <li><button class="nav-link" data-tab="analytics"><i data-lucide="bar-chart-3"></i> Repository
+                    Metrics</button></li>
+        </ul>
+
+        <div
+            style="margin-top: auto; padding: 1rem; background: var(--glass); border-radius: 16px; font-size: 0.75rem; color: var(--text-dim);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span style="width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
+                Gemini Agent Online
+            </div>
+            Model: Gemini-2.0-Flash
+        </div>
+    </nav>
+
+    <!-- ===== Viewport ===== -->
+    <main class="viewport">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-box">
+                <i data-lucide="github" style="color: var(--text-dim); margin-right: 0.5rem;"></i>
+                <input type="text" id="repo-input" placeholder="Enter repository (owner/repo or URL)..."
+                    value="python/cpython">
+                <button id="analyze-btn" class="sync-btn">
+                    <i data-lucide="refresh-cw"></i> Sync
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <i data-lucide="bell" style="color: var(--text-secondary); cursor: pointer;"></i>
+                <div
+                    style="width: 32px; height: 32px; background: var(--gemini-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
+                    SA</div>
+            </div>
+        </header>
+
+        <!-- ===== Tab Content: Overview ===== -->
+        <div class="tab-content" id="overview-tab">
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-label">Stars</span>
+                    <span class="metric-val" id="val-stars">--</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Forks</span>
+                    <span class="metric-val" id="val-forks">--</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Language</span>
+                    <span class="metric-val" id="val-lang">--</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Open Issues</span>
+                    <span class="metric-val" id="val-issues">--</span>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="brain-circuit" style="color: var(--gemini-accent);"></i>
+                        Executive Brief</div>
+                    <div class="summary-box">
+                        <p class="summary-text" id="summary-health">Sync a repository to generate AI synthesis...</p>
+                        <div id="summary-points" style="margin-top: 1.5rem;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="pie-chart" style="color: var(--gemini-secondary);"></i>
+                        Severity Map</div>
+                    <div style="height: 220px; position: relative;">
+                        <canvas id="overview-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Tab Content: Issues ===== -->
+        <div class="tab-content" id="issues-tab" style="display: none;">
+            <div class="card">
+                <div class="card-title" style="justify-content: space-between;">
+                    <span><i data-lucide="list-checks"></i> Deep Analysis Stream</span>
+                    <select id="severity-filter"
+                        style="background: var(--glass); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 8px; padding: 0.4rem; font-size: 0.8rem; outline: none;">
+                        <option value="all">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div id="issues-list" class="issues-scroll">
+                    <div style="text-align: center; padding: 3rem; color: var(--text-dim);">
+                        <i data-lucide="search"
+                            style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No repository analyzed yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Tab Content: Analytics ===== -->
+        <div class="tab-content" id="analytics-tab" style="display: none;">
+            <div class="card">
+                <div class="card-title"><i data-lucide="trending-up"></i> Cross-Category Diagnostics</div>
+                <div style="height: 500px;">
+                    <canvas id="analytics-matrix"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== AI Chat Component ===== -->
+    <div class="chat-toggle" id="chat-toggle">
+        <i data-lucide="message-square"></i>
+    </div>
+
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700;">
+                <i data-lucide="bot" style="color: var(--gemini-accent);"></i>
+                Ask Gemini Agent
+            </div>
+            <i data-lucide="x" style="cursor: pointer; color: var(--text-dim);" id="chat-close"></i>
+        </div>
+        <div class="chat-body" id="chat-messages">
+            <div class="msg msg-ai">Hi! I'm your RepoIntel Agent. Once you sync a repository, you can ask me anything
+                about its current issues and health.</div>
+        </div>
+        <div class="chat-input-area">
+            <div
+                style="background: var(--glass); border-radius: 12px; display: flex; align-items: center; padding: 0.5rem 1rem; border: 1px solid var(--glass-border);">
+                <input type="text" id="chat-input" placeholder="Type a question..."
+                    style="background: transparent; border: none; outline: none; color: white; flex: 1; font-size: 0.85rem;">
+                <i data-lucide="send" id="chat-send"
+                    style="color: var(--gemini-primary); cursor: pointer; width: 18px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Global Loader ===== -->
+    <div class="loader-full" id="loader">
+        <i data-lucide="sparkles"
+            style="width: 48px; height: 48px; color: var(--gemini-accent); animation: pulse 2s infinite;"></i>
+        <div
+            style="margin-top: 1.5rem; font-weight: 600; font-size: 1.1rem; background: linear-gradient(to right, #fff, var(--text-dim)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Synthesizing Repository Intelligence...</div>
+        <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.5rem;">Running deep semantic classification
+            & priority scoring</p>
+    </div>
+
+    <!-- ===== Error Toast ===== -->
+    <div id="error-container"
+        style="display: none; position: fixed; top: 2rem; right: 2rem; background: rgba(239, 68, 68, 0.9); backdrop-filter: blur(10px); padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); color: white; z-index: 10000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i data-lucide="alert-circle"></i>
+            <span id="error-message"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

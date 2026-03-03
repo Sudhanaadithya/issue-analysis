@@ -1,0 +1,12 @@
+github:
+  # The GitHub repository to fetch issues from (e.g. "Qiskit/qiskit")
+  default_repo: ""
+  issues_per_page: 50
+  max_pages: 5
+
+llm:
+  model: "gpt-4-turbo-preview"
+  temperature: 0.1
+
+agent:
+  log_level: "INFO"

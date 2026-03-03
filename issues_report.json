@@ -1,0 +1,50 @@
+[
+    {
+        "issue_id": 145411,
+        "title": "Add runtime control for `profiling.sampling`",
+        "state": "open",
+        "url": "https://github.com/python/cpython/issues/145411",
+        "created_at": "2026-03-02T09:51:16+00:00",
+        "description": "# Feature or enhancement\n\n### Proposal:\n\nThe idea is to add an optional control channel (socket? named pipe?), so another process can start, stop etc. profiling without killing/restarting the profiler completely. Right now, the only option is to interact with it via TUI mode or just stop it via Ctrl-C.\n\nWhile working on https://github.com/psf/pyperf/pull/230 I ran into the following problem: some parts (eg: warming up) of benchmarking should not be profiled, as they do not add any value. My only [TRUNCATED]...",
+        "category": "invalid",
+        "severity": "low",
+        "priority_score": 1.0,
+        "complexity": "easy",
+        "needs_more_info": true,
+        "possible_files": [],
+        "duplicate_of": null,
+        "reasoning": "Analysis failed due to LLM Error: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 29.198139381s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\n, retry_delay {\n  seconds: 29\n}\n]"
+    },
+    {
+        "issue_id": 145410,
+        "title": "sysconfig.get_platform() could return wrong value because sys.version is truncated",
+        "state": "open",
+        "url": "https://github.com/python/cpython/issues/145410",
+        "created_at": "2026-03-02T09:45:44+00:00",
+        "description": "# Bug report\n\n### Bug description:\n\nOn Windows, `sysconfig.get_platform()` checks for the string `amd64` (for 64 intel) in `sys.version`.\n\nThis is the value of `sys.version` for python 3.14.3 (64 bit) compiled with clang 22.1.0\n\n```pycon\n>>> sys.version\n'3.14.3 (main, Mar  2 2026, 14:42:29) [Clang 22.1.0 (https://github.com/llvm/llvm-project 4434dabb69916856b824f68a64b0'\n>>> sysconfig.get_platform()\n'win32'\n>>> import platform\n>>> platform.architecture()[0]\n'64bit'\n```\n\nAs visible, there is no ` [TRUNCATED]...",
+        "category": "invalid",
+        "severity": "low",
+        "priority_score": 1.5,
+        "complexity": "easy",
+        "needs_more_info": true,
+        "possible_files": [],
+        "duplicate_of": null,
+        "reasoning": "Analysis failed due to LLM Error: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 29.036299193s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\n, retry_delay {\n  seconds: 29\n}\n]"
+    },
+    {
+        "issue_id": 145405,
+        "title": "Finding the local time UTC offset",
+        "state": "open",
+        "url": "https://github.com/python/cpython/issues/145405",
+        "created_at": "2026-03-02T06:53:38+00:00",
+        "description": "### Documentation\n\n`datetime.datetime.now()` seems to return the local time, at least on Mac.\nHowever, I want to know the UTC offset to output an ISO time ending with +01:00\n\nI have found a terrible workaround:\n```python\nimport datetime\nimport math\n\ndef create_date_time(instant, utc):\n    epoc = datetime.datetime.timestamp(instant)\n    iso_string = datetime.datetime.fromtimestamp(\n        epoc, datetime.UTC).isoformat()\n    i = iso_string.find(\"+00:00\")\n    if i > 0:\n        iso_string = iso_str [TRUNCATED]...",
+        "category": "invalid",
+        "severity": "low",
+        "priority_score": 2.0,
+        "complexity": "easy",
+        "needs_more_info": true,
+        "possible_files": [],
+        "duplicate_of": null,
+        "reasoning": "Analysis failed due to LLM Error: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 28.924515676s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\nviolations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-2.0-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n}\n, retry_delay {\n  seconds: 28\n}\n]"
+    }
+]
